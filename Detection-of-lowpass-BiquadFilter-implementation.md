@@ -35,3 +35,14 @@ If you need to detect which filter formula is being used, here is a bit of code 
         isNewBiquadFilter = Math.max(...buffer.getChannelData(0)) != 0;
       });
     }
+
+If you've determined that you're using the new formulas but want to preserve exactly the filter response, use the following function to convert the old Q value to an equivalent Q value for the new filter formula:
+
+    // Convert the old Q parameter to the Qnew parameter for the new filter formulation.
+    function convertQToQnew(QdB) {
+      var Qlin = Math.pow(10, QdB / 20);
+      var Qnew = 1 / Math.sqrt((4 - Math.sqrt(16 - 16 / (Qlin * Qlin))) / 2);
+
+     Qnew = 20 * Math.log10(Qnew)
+      return Qnew;
+    }
