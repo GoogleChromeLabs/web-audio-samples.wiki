@@ -1,6 +1,6 @@
 In [WebAudio Issue 771](https://github.com/WebAudio/web-audio-api/issues/771) it was discovered that the current `BiquadFilterNode` could not represent some valid lowpass and highpass filters.  This issue was resolved by changing the formulas for the lowpass and highpass filters.  Of course, this changes the output of the filters.
 
-If you need to detect which filter formula is being used, here is a bit of code to tell you.  This works by creating two lowpass filters with different negative Q values.  In the original formulation, negative Q values are silently clamped to 0.  So, if you have the original formulas, the output of the two filters are exactly the same.  This code tests for that.
+If you need to detect which filter formula is being used, here is a bit of code to tell you.  This works by creating two lowpass filters with different negative Q values.  In the original formulation, negative Q values are silently clamped to 0.  So, if you have the original formulas, the output of the two filters are exactly the same.  This code tests for that.  The new formulas don't have this restriction on Q, so the output of the two filters are different.  (It would be a bug if they were the same.)
 
 
 
