@@ -43,6 +43,6 @@ If you've determined that you're using the new formulas but want to preserve exa
       var Qlin = Math.pow(10, QdB / 20);
       var Qnew = 1 / Math.sqrt((4 - Math.sqrt(16 - 16 / (Qlin * Qlin))) / 2);
 
-     Qnew = 20 * Math.log10(Qnew)
+      Qnew = 20 * Math.log10(Qnew)
       return Qnew;
     }
