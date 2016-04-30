@@ -42,12 +42,16 @@ AudioNode.prototype.connect = function () {
 (3) Create a custom composite node from the prototype. Inject the new node name into `AudioContext.prototype` if you like.
 ```js
 class MyCompositeNode extends CompositeAudioNode {
+
+  get gain () {
+    return this._amp.gain;
+  }
+
   constructor (context, options) {
     super(context, options);
 
     // Do stuffs below.
     this._amp = this.context.createGain();
-    this._amp.gain.value = 0.5;
     this._input.connect(this._amp);
     this._amp.connect(this._output);
   }
@@ -63,12 +67,14 @@ OfflineAudioContext.prototype.createMyCompositeNode = function (options) {
 (4) Use it in the code.
 ```js
 var context = new AudioContext();
-var fooNode = context.createMyCompositeNode();
+var myCompNode = context.createMyCompositeNode();
 var oscNode = context.createOscillator();
 var gainNode = context.createGain();
 
-oscNode.connect(fooNode);
-fooNode.connect(gainNode);
+myCompNode.gain.value = 0.25;
+
+oscNode.connect(myCompNode);
+myCompNode.connect(gainNode);
 gainNode.connect(context.destination);
 
 oscNode.start();
