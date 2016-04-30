@@ -1,6 +1,6 @@
 This snippet demonstrates how to define a custom AudioNode by compositing built-in AudioNodes with ES6 class syntax.
 
-1. Define `CompositeAudioNode`. A custom composite node can be derived from this prototype.
+(1) Define `CompositeAudioNode`. A custom composite node can be derived from this prototype.
 ```js
 class CompositeAudioNode {  
 
@@ -24,7 +24,7 @@ class CompositeAudioNode {
 }
 ```
 
-2. Override `AudioNode.prototype.connect`.
+(2) Override `AudioNode.prototype.connect`.
 
 ```js
 AudioNode.prototype._connect = AudioNode.prototype.connect;
@@ -37,7 +37,7 @@ AudioNode.prototype.connect = function () {
 };
 ```
 
-3. Create a custom composite node from the prototype. Inject the new node name into `AudioContext.prototype` if you like.
+(3) Create a custom composite node from the prototype. Inject the new node name into `AudioContext.prototype` if you like.
 ```js
 class MyCompositeNode extends CompositeAudioNode {
   constructor (context, options) {
@@ -58,12 +58,12 @@ OfflineAudioContext.prototype.createMyCompositeNode = function (options) {
 };
 ```
 
-4. Use it in the code.
+(4) Use it in the code.
 ```js
 var context = new AudioContext();
-var fooNode = new MyCompositeNode(context);
-var oscNode = context.createOscillator(context);
-var gainNode = context.createGain(context);
+var fooNode = context.createMyCompositeNode();
+var oscNode = context.createOscillator();
+var gainNode = context.createGain();
 
 oscNode.connect(fooNode);
 fooNode.connect(gainNode);
