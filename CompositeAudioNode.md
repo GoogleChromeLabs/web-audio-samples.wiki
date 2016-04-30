@@ -1,3 +1,5 @@
+# CompositeAudioNode
+
 This snippet demonstrates how to define a custom AudioNode by compositing built-in AudioNodes with ES6 class syntax.
 
 (1) Define `CompositeAudioNode`. A custom composite node can be derived from this prototype.
@@ -73,3 +75,7 @@ oscNode.start();
 oscNode.stop(1.0);
 
 ```
+
+# Future work
+- Design AudioParam encapsulation.
+- How to use AudioNodeDescriptor in the class definition.
