@@ -1,6 +1,8 @@
 # CompositeAudioNode
 
-This snippet demonstrates how to define a custom AudioNode by compositing built-in AudioNodes with ES6 class syntax.
+This snippet demonstrates how to define a custom AudioNode by compositing built-in AudioNodes with ES6 class syntax. 
+
+[Live Demo](http://jsbin.com/tevoba/edit?js,console)
 
 (1) Define `CompositeAudioNode`. A custom composite node can be derived from this prototype.
 ```js
